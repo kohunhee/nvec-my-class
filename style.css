@@ -93,3 +93,11 @@ header{overflow:hidden}.brand img{max-width:34px!important;max-height:42px!impor
 .pick-track{width:100%;padding:14px 12px!important;font-size:17px!important;font-weight:800!important;border:3px solid var(--bk,#0c1b33)!important;border-radius:12px!important;color:var(--bk,#0c1b33)!important;background:#fff!important;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 
 .mission .rec-goal{word-break:keep-all}
+
+.cur-book{font-weight:700;color:#1d4ed8;font-size:13px;min-width:150px;word-break:keep-all}
+
+.list-title{margin:6px 0 10px;padding:10px 16px;border-radius:12px;font-weight:900;font-size:16px}
+.list-title.adult{background:#e7efff;color:#1d4ed8}
+.list-title.teen{background:#e6f6ee;color:#18794e}
+.list-title.none,.list-title.all{background:#f1f1f1;color:#4b5563}
+.admin-tab{padding:12px 22px;font-size:16px}
