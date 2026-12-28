@@ -15,6 +15,8 @@
       {name:'Talking Time 2',dir:'audio/tt-2/',items:[["Unit 1 · Student Book 1","t01.mp3"],["Unit 1 · Student Book 2","t02.mp3"],["Unit 1 · Student Book 3","t03.mp3"],["Unit 1 · Student Book 4","t04.mp3"],["Unit 1 · Student Book 5","t05.mp3"],["Unit 1 · Workbook 1","t06.mp3"],["Unit 2 · Student Book 1","t07.mp3"],["Unit 2 · Student Book 2","t08.mp3"],["Unit 2 · Student Book 3","t09.mp3"],["Unit 2 · Student Book 4","t10.mp3"],["Unit 2 · Student Book 5","t11.mp3"],["Unit 2 · Workbook 1","t12.mp3"],["Unit 3 · Student Book 1","t13.mp3"],["Unit 3 · Student Book 2","t14.mp3"],["Unit 3 · Student Book 3","t15.mp3"],["Unit 3 · Student Book 4","t16.mp3"],["Unit 3 · Student Book 5","t17.mp3"],["Unit 3 · Workbook 1","t18.mp3"],["Unit 4 · Student Book 1","t19.mp3"],["Unit 4 · Student Book 2","t20.mp3"],["Unit 4 · Student Book 3","t21.mp3"],["Unit 4 · Student Book 4","t22.mp3"],["Unit 4 · Student Book 5","t23.mp3"],["Unit 4 · Workbook 1","t24.mp3"],["Unit 5 · Student Book 1","t25.mp3"],["Unit 5 · Student Book 2","t26.mp3"],["Unit 5 · Student Book 3","t27.mp3"],["Unit 5 · Student Book 4","t28.mp3"],["Unit 5 · Student Book 5","t29.mp3"],["Unit 5 · Workbook 1","t30.mp3"],["Unit 6 · Student Book 1","t31.mp3"],["Unit 6 · Student Book 2","t32.mp3"],["Unit 6 · Student Book 3","t33.mp3"],["Unit 6 · Student Book 4","t34.mp3"],["Unit 6 · Student Book 5","t35.mp3"],["Unit 6 · Workbook 1","t36.mp3"],["Unit 7 · Student Book 1","t37.mp3"],["Unit 7 · Student Book 2","t38.mp3"],["Unit 7 · Student Book 3","t39.mp3"],["Unit 7 · Student Book 4","t40.mp3"],["Unit 7 · Student Book 5","t41.mp3"],["Unit 7 · Workbook 1","t42.mp3"],["Unit 8 · Student Book 1","t43.mp3"],["Unit 8 · Student Book 2","t44.mp3"],["Unit 8 · Student Book 3","t45.mp3"],["Unit 8 · Student Book 4","t46.mp3"],["Unit 8 · Student Book 5","t47.mp3"],["Unit 8 · Workbook 1","t48.mp3"],["Unit 9 · Student Book 1","t49.mp3"],["Unit 9 · Student Book 2","t50.mp3"],["Unit 9 · Student Book 3","t51.mp3"],["Unit 9 · Student Book 4","t52.mp3"],["Unit 9 · Student Book 5","t53.mp3"],["Unit 9 · Workbook 1","t54.mp3"],["Unit 10 · Student Book 1","t55.mp3"],["Unit 10 · Student Book 2","t56.mp3"],["Unit 10 · Student Book 3","t57.mp3"],["Unit 10 · Student Book 4","t58.mp3"],["Unit 10 · Student Book 5","t59.mp3"],["Unit 10 · Workbook 1","t60.mp3"],["Unit 11 · Student Book 1","t61.mp3"],["Unit 11 · Student Book 2","t62.mp3"],["Unit 11 · Student Book 3","t63.mp3"],["Unit 11 · Student Book 4","t64.mp3"],["Unit 11 · Student Book 5","t65.mp3"],["Unit 11 · Workbook 1","t66.mp3"],["Unit 12 · Student Book 1","t67.mp3"],["Unit 12 · Student Book 2","t68.mp3"],["Unit 12 · Student Book 3","t69.mp3"],["Unit 12 · Student Book 4","t70.mp3"],["Unit 12 · Student Book 5","t71.mp3"],["Unit 12 · Workbook 1","t72.mp3"]]},
       {name:'Talking Time 3',dir:'audio/tt-3/',items:[["Unit 1 · Student Book 1","t01.mp3"],["Unit 1 · Student Book 2","t02.mp3"],["Unit 1 · Student Book 3","t03.mp3"],["Unit 1 · Student Book 4","t04.mp3"],["Unit 1 · Student Book 5","t05.mp3"],["Unit 1 · Workbook 1","t06.mp3"],["Unit 2 · Student Book 1","t07.mp3"],["Unit 2 · Student Book 2","t08.mp3"],["Unit 2 · Student Book 3","t09.mp3"],["Unit 2 · Student Book 4","t10.mp3"],["Unit 2 · Student Book 5","t11.mp3"],["Unit 2 · Workbook 1","t12.mp3"],["Unit 3 · Student Book 1","t13.mp3"],["Unit 3 · Student Book 2","t14.mp3"],["Unit 3 · Student Book 3","t15.mp3"],["Unit 3 · Student Book 4","t16.mp3"],["Unit 3 · Student Book 5","t17.mp3"],["Unit 3 · Workbook 1","t18.mp3"],["Unit 4 · Student Book 1","t19.mp3"],["Unit 4 · Student Book 2","t20.mp3"],["Unit 4 · Student Book 3","t21.mp3"],["Unit 4 · Student Book 4","t22.mp3"],["Unit 4 · Student Book 5","t23.mp3"],["Unit 4 · Workbook 1","t24.mp3"],["Unit 5 · Student Book 1","t25.mp3"],["Unit 5 · Student Book 2","t26.mp3"],["Unit 5 · Student Book 3","t27.mp3"],["Unit 5 · Student Book 4","t28.mp3"],["Unit 5 · Student Book 5","t29.mp3"],["Unit 5 · Workbook 1","t30.mp3"],["Unit 6 · Student Book 1","t31.mp3"],["Unit 6 · Student Book 2","t32.mp3"],["Unit 6 · Student Book 3","t33.mp3"],["Unit 6 · Student Book 4","t34.mp3"],["Unit 6 · Student Book 5","t35.mp3"],["Unit 6 · Workbook 1","t36.mp3"],["Unit 7 · Student Book 1","t37.mp3"],["Unit 7 · Student Book 2","t38.mp3"],["Unit 7 · Student Book 3","t39.mp3"],["Unit 7 · Student Book 4","t40.mp3"],["Unit 7 · Student Book 5","t41.mp3"],["Unit 7 · Workbook 1","t42.mp3"],["Unit 8 · Student Book 1","t43.mp3"],["Unit 8 · Student Book 2","t44.mp3"],["Unit 8 · Student Book 3","t45.mp3"],["Unit 8 · Student Book 4","t46.mp3"],["Unit 8 · Student Book 5","t47.mp3"],["Unit 8 · Workbook 1","t48.mp3"],["Unit 9 · Student Book 1","t49.mp3"],["Unit 9 · Student Book 2","t50.mp3"],["Unit 9 · Student Book 3","t51.mp3"],["Unit 9 · Student Book 4","t52.mp3"],["Unit 9 · Student Book 5","t53.mp3"],["Unit 9 · Workbook 1","t54.mp3"],["Unit 10 · Student Book 1","t55.mp3"],["Unit 10 · Student Book 2","t56.mp3"],["Unit 10 · Student Book 3","t57.mp3"],["Unit 10 · Student Book 4","t58.mp3"],["Unit 10 · Student Book 5","t59.mp3"],["Unit 10 · Workbook 1","t60.mp3"],["Unit 11 · Student Book 1","t61.mp3"],["Unit 11 · Student Book 2","t62.mp3"],["Unit 11 · Student Book 3","t63.mp3"],["Unit 11 · Student Book 4","t64.mp3"],["Unit 11 · Student Book 5","t65.mp3"],["Unit 11 · Workbook 1","t66.mp3"],["Unit 12 · Student Book 1","t67.mp3"],["Unit 12 · Student Book 2","t68.mp3"],["Unit 12 · Student Book 3","t69.mp3"],["Unit 12 · Student Book 4","t70.mp3"],["Unit 12 · Student Book 5","t71.mp3"],["Unit 12 · Workbook 1","t72.mp3"]]}
     ],
+    /* NVOCA 단어 듣고 따라 말하기(단어만): 1000단어 12단원, 2000단어 16단원 */
+    'NVOCA 3번 녹음':[[1000,12],[2000,16]].flatMap(([w,n])=>[1,2,3,4].map(k=>({name:w+'단어 '+k,dir:'https://kohunhee.github.io/nvec-audio/words-'+w+'-'+k+'/',items:seq(n,u=>['Unit '+u+' 단어','u'+pad(u)+'.mp3'])}))),
     /* 성인: 메인교재 20분 말하기 */
     '메인교재 20분 말하기':[
       {name:'아이캔톡 10회 쉐도잉',dir:'audio/icantalk/',items:seq(20,u=>['Unit '+u+' · 문장마다 10번 반복','u'+pad(u)+'.mp3'])},
@@ -46,6 +48,8 @@
     if(/^School Subject/.test(n))return '#e08a1e';
     if(/^Reading Shelf/.test(n))return '#8a4fd0';
     if(/^Talking Time/.test(n))return '#d6455d';
+    if(/^1000단어/.test(n))return '#1f7a8c';
+    if(/^2000단어/.test(n))return '#7a4b12';
     if(/^Momentum/.test(n))return '#0f8f9e';
     if(/^아이캔톡/.test(n))return '#be185d';
     if(/^(Toeic|토익스피킹)/.test(n))return '#c2410c';
@@ -75,7 +79,7 @@
     article.dataset.link='1';
     const box=document.createElement('div');box.className='textbook-pick';
     box.innerHTML='<p class="pick-note">'+info.note+'</p><a class="open-link" href="'+info.url+'" target="_blank" rel="noopener">'+info.label+'</a>';
-    if(info.title){const ti=document.createElement('input');ti.type='text';ti.className='book-title-input';ti.maxLength=100;ti.placeholder=info.title;ti.autocomplete='off';box.appendChild(ti)}
+    if(info.title){const ti=document.createElement('input');ti.type='text';ti.className='book-title-input';ti.maxLength=100;ti.placeholder=info.title;ti.autocomplete='off';box.appendChild(ti);const t=article.querySelector('h3');if(t&&t.textContent.trim()==='웅진빅박스 리딩오션 원서책 3번 녹음'){ti.dataset.required='1';ti.placeholder='여기에 책 제목 쓰기';const lb=document.createElement('div');lb.className='book-title-label';lb.innerHTML='<em>📚 일주일에 원서 1권</em>✏️ 오늘 읽은 책 제목을 꼭 써요!<small>제목을 써야 녹음할 수 있어요</small>';ti.before(lb);box.classList.add('big-title');const p=article.querySelector(':scope > p:not([class])');if(p)p.classList.add('big-text')}}
     const h=article.querySelector('h3');h?h.after(box):tools.parentNode.insertBefore(box,tools);
   }
 
@@ -88,7 +92,9 @@
       +'<div class="rule-row hot"><em class="wide">20분</em><span><strong>메인교재 문장 30번 녹음하기</strong><br>총 <u>20분</u></span></div>'
       +'<div class="rule-row"><em>🎧</em><span><strong>직청직독</strong><br>녹음을 누르고 들으면서 <u>동시에 녹음</u>합니다.</span></div>',
     '메인교재 단어 녹음':'<b>😊 오늘의 녹음 방법</b>'
-      +'<div class="rule-row hot"><em class="wide">3~5</em><span><strong>Unit 1 단어부터 배운 Unit까지</strong><br>단어노트를 보고 <u>3~5번씩</u> 소리 내어 녹음</span></div>'
+      +'<div class="rule-row hot"><em class="wide">3~5</em><span><strong>Unit 1 단어부터 배운 Unit까지</strong><br>단어노트를 보고 <u>3~5번씩</u> 소리 내어 녹음</span></div>',
+    '원서 단어 3번씩 녹음':'<b>😊 오늘의 녹음 방법</b>'
+      +'<div class="rule-row hot"><em>3</em><span><strong>오늘 읽은 원서의 단어</strong>를<br>하나씩 <u>3번씩</u> 소리 내어 녹음</span></div>'
   };
   function ruleBox(article){
     const t=article.querySelector('h3');
@@ -116,7 +122,7 @@
     const tools=article.querySelector('.record-tools');if(!tools)return;
     article.dataset.picker='1';
     const box=document.createElement('div');box.className='textbook-pick';
-    box.innerHTML='<p class="pick-note">🎧 이어폰을 끼고, 책을 펴서 음원을 들으며 따라 읽어요.</p>'
+    box.innerHTML='<p class="pick-note">'+(title.textContent.trim()==='NVOCA 3번 녹음'?'🎧 이어폰을 끼고 <b>녹음 시작</b>을 누르면 단어가 나와요. 듣고 바로 따라 말해요.':'🎧 이어폰을 끼고, 책을 펴서 음원을 들으며 따라 읽어요.')+'</p>'
       +'<select class="pick-book">'+opt(books.map(b=>b.name))+'</select>'
       +'<div class="unit-label">👇 유닛을 선택하세요</div><select class="pick-track"></select>'
       +'<audio controls preload="none" class="recording-player"></audio>';
