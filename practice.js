@@ -99,13 +99,13 @@
   /* 문법: 혼공 초등영문법 8품사편 — 원장님이 나눈 11묶음 */
   const PARTS=['명사 (Day 01~03)','대명사 1~2 (Day 04~05)','대명사 3~4 (Day 06~07)','be동사 1~4 (Day 08~11)','일반동사 1~2 (Day 12~13)','일반동사 3~5 (Day 14~16)','조동사 1~3 (Day 17~19)','형용사 1~2 (Day 20~21)','부사 1~2 (Day 22~23)','전치사 1~2 (Day 24~25)','전치사 3 · 접속사/감탄사 (Day 26~27)'];
   const posOptions=()=>PARTS.map((p,i)=>'<option value="'+(i+1)+'묶음 '+p+'">'+(i+1)+'. '+p+'</option>').join('');
-  RULES['문법 3번 녹음']='<b>😊 문법 공부 방법</b>'
+  RULES['혼공 문법 녹음']='<b>😊 문법 공부 방법</b>'
     +'<div class="rule-row"><em>1</em><span><strong>11묶음</strong> 중에서 지금 공부하는 것을 골라요</span></div>'
-    +'<div class="rule-row hot"><em>3</em><span><strong>문법을 설명하면서</strong><br>하루 <u>3번</u> 녹음해요</span></div>'
+    +'<div class="rule-row hot"><em>3</em><span><strong>오늘 혼자 공부한 문법</strong>을 <u>설명</u>하고 <u>예문을 읽으며</u><br>하루 <u>3번</u> 녹음해요</span></div>'
     +'<div class="rule-row hot"><em>금</em><span><strong>매주 금요일</strong>에는<br><u>담임쌤께 문법 설명해 드리기</u></span></div>';
 
   /* 이번 주 월~금 녹음 체크 + 금요일 담임쌤 설명 확인 */
-  const GRAMMAR='문법 3번 녹음',EXPLAIN='문법 설명하기',WD=['월','화','수','목','금'];
+  const GRAMMAR='혼공 문법 녹음',EXPLAIN='문법 설명하기',WD=['월','화','수','목','금'];
   function weekCheck(article,pick){
     const wrap=document.createElement('div');wrap.className='week-check';
     wrap.innerHTML='<div class="unit-label">📅 이번 주 문법 녹음 (하루 3번)</div><div class="week-row"></div>'
