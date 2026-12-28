@@ -104,42 +104,75 @@
     +'<div class="rule-row hot"><em>3</em><span><strong>오늘 혼자 공부한 문법</strong>을 <u>설명</u>하고 <u>예문을 읽으며</u><br>하루 <u>3번</u> 녹음해요</span></div>'
     +'<div class="rule-row hot"><em>금</em><span><strong>매주 금요일</strong>에는<br><u>담임쌤께 문법 설명해 드리기</u></span></div>';
 
-  /* 이번 주 월~금 녹음 체크 + 금요일 담임쌤 설명 확인 */
+  /* 이번 주 월~금 녹음 체크 + 담임쌤 하트(담임쌤 번호를 넣어야 눌림) */
   const GRAMMAR='혼공 문법 녹음',EXPLAIN='문법 설명하기',WD=['월','화','수','목','금'];
-  function weekCheck(article,pick){
+  const FIRST_MONDAY=new Date(2027,0,4),TEACHER='5742475e69a3ddfbdbbc8896af8e96f2831e13b621dbecee860dd3861432c7a2';
+  async function isTeacher(code){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('nvec-teacher-'+code));
+    return Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,'0')).join('')===TEACHER;
+  }
+  /* 번호가 화면에 보이지 않게 ●●●● 로 입력받는 창 */
+  function askTeacher(title){
+    return new Promise(done=>{
+      const m=document.createElement('div');m.className='teacher-modal';
+      m.innerHTML='<div><b>'+title+'</b><p>담임쌤만 눌러 주세요</p><input type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="선생님 번호 4자리"><p class="teacher-err"></p><button type="button" class="ok">♥ 확인</button><button type="button" class="no">닫기</button></div>';
+      document.body.appendChild(m);
+      const input=m.querySelector('input'),err=m.querySelector('.teacher-err'),end=v=>{m.remove();done(v)};
+      let wrong=0;
+      const ok=async()=>{
+        if(await isTeacher(input.value)){end(true);return}
+        input.value='';err.textContent='번호가 달라요.';
+        if(++wrong>=3)end(false);
+      };
+      m.querySelector('.ok').onclick=ok;m.querySelector('.no').onclick=()=>end(false);
+      input.onkeydown=e=>{if(e.key==='Enter')ok()};
+      input.focus();
+    });
+  }
+  async function weekCheck(article,pick){
     const wrap=document.createElement('div');wrap.className='week-check';
-    wrap.innerHTML='<div class="unit-label">📅 이번 주 문법 녹음 (하루 3번)</div><div class="week-row"></div>'
+    wrap.innerHTML='<div class="unit-label">📅 문법 녹음 (하루 3번) · 담임쌤 ♥</div><div class="week-row"></div>'
       +'<button type="button" class="explain-btn" disabled></button><p class="week-msg"></p>';
     article.appendChild(wrap);
     const row=wrap.querySelector('.week-row'),msg=wrap.querySelector('.week-msg'),btn=wrap.querySelector('.explain-btn');
-    const now=new Date(),today=(now.getDay()+6)%7;
-    const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-today);
-    const cells=WD.map((d,i)=>{
-      const dt=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
-      const c=document.createElement('div');c.className='week-box';
-      c.innerHTML='<b>'+d+'</b><small>'+(dt.getMonth()+1)+'/'+dt.getDate()+'</small><i>□</i>';
+    const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    const thisMonday=new Date(today.getFullYear(),today.getMonth(),today.getDate()-(today.getDay()+6)%7);
+    const monday=thisMonday<FIRST_MONDAY?FIRST_MONDAY:thisMonday;
+    const days=WD.map((d,i)=>new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i));
+    const friday=days[4],md=d=>(d.getMonth()+1)+'/'+d.getDate();
+    const cells=days.map((dt,i)=>{
+      const c=document.createElement('button');c.type='button';c.className='week-box';c.disabled=true;
+      c.innerHTML='<b>'+WD[i]+'</b><small>'+md(dt)+'</small><i>□</i>';
       row.appendChild(c);return c;
     });
-    const explained=()=>{btn.classList.add('on');btn.disabled=true;btn.textContent='✔ 이번 주 담임쌤께 설명 완료'};
-    const load=async()=>{
-      const {data,error}=await sb.from('learning_records').select('mission,completed_at').eq('user_id',user.id).in('mission',[GRAMMAR,EXPLAIN]).gte('completed_at',monday.toISOString());
-      if(error){msg.textContent='기록을 불러오지 못했어요. 새로고침해 주세요.';return}
-      const n=[0,0,0,0,0];
-      (data||[]).forEach(r=>{const w=(new Date(r.completed_at).getDay()+6)%7;if(r.mission===GRAMMAR&&w<5)n[w]++});
-      cells.forEach((c,i)=>{c.classList.toggle('on',n[i]>=3);c.querySelector('i').textContent=n[i]>=3?'✔':n[i]?n[i]+'/3':'□'});
-      if((data||[]).some(r=>r.mission===EXPLAIN)){explained();return}
-      btn.disabled=today<4;
-      btn.textContent=today<4?'🙋 금요일에 담임쌤께 설명하기':'🙋 담임쌤께 설명했어요 (선생님 확인)';
-    };
-    btn.onclick=async()=>{
-      if(!confirm('담임쌤께 문법을 설명해 드리고 확인받았나요?\n(선생님 앞에서 눌러 주세요)'))return;
-      btn.disabled=true;msg.textContent='저장 중...';
-      const rec={user_id:user.id,course:currentCourse,mission:EXPLAIN,record_type:'listen',repetition:1};
+    const save=async rep=>{
+      msg.textContent='저장 중...';
+      const rec={user_id:user.id,course:currentCourse,mission:EXPLAIN,record_type:'listen',repetition:rep};
       if(pick.value)rec.book_title=pick.value;
       let r=await sb.from('learning_records').insert(rec);
       if(r.error&&/book_title|column/i.test(r.error.message||'')){delete rec.book_title;r=await sb.from('learning_records').insert(rec)}
-      if(r.error){btn.disabled=false;msg.textContent='저장하지 못했어요: '+r.error.message;return}
-      msg.textContent='';explained();
+      msg.textContent=r.error?'저장하지 못했어요: '+r.error.message:'';
+      load();
+    };
+    const load=async()=>{
+      const {data,error}=await sb.from('learning_records').select('mission,repetition,completed_at').eq('user_id',user.id).in('mission',[GRAMMAR,EXPLAIN]).gte('completed_at',monday.toISOString());
+      if(error){msg.textContent='기록을 불러오지 못했어요. 새로고침해 주세요.';return}
+      const n=[0,0,0,0,0],hearts=new Set();
+      (data||[]).forEach(r=>{
+        if(r.mission===EXPLAIN){hearts.add(Number(r.repetition));return}
+        const w=(new Date(r.completed_at).getDay()+6)%7;if(w<5)n[w]++;
+      });
+      cells.forEach((c,i)=>{
+        const heart=hearts.has(i+1);
+        c.classList.toggle('heart',heart);c.classList.toggle('on',!heart&&n[i]>=3);
+        c.querySelector('i').textContent=heart?'♥':n[i]>=3?'✔':n[i]?n[i]+'/3':'□';
+        c.disabled=heart||days[i]>today;
+        c.onclick=async()=>{if(await askTeacher(WD[i]+'요일 확인'))save(i+1)};
+      });
+      const done=hearts.has(6);
+      btn.classList.toggle('heart',done);btn.disabled=done||today<friday;
+      btn.textContent=done?'♥ 담임쌤께 설명 완료':'🙋 '+md(friday)+'(금) 담임쌤께 설명하기';
+      btn.onclick=async()=>{if(await askTeacher('문법 설명 확인'))save(6)};
     };
     /* 녹음이 저장되면 요일 칸도 바로 갱신 */
     const count=article.querySelector('.count');
