@@ -16,7 +16,7 @@
       {name:'Talking Time 3',dir:'audio/tt-3/',items:[["Unit 1 · Student Book 1","t01.mp3"],["Unit 1 · Student Book 2","t02.mp3"],["Unit 1 · Student Book 3","t03.mp3"],["Unit 1 · Student Book 4","t04.mp3"],["Unit 1 · Student Book 5","t05.mp3"],["Unit 1 · Workbook 1","t06.mp3"],["Unit 2 · Student Book 1","t07.mp3"],["Unit 2 · Student Book 2","t08.mp3"],["Unit 2 · Student Book 3","t09.mp3"],["Unit 2 · Student Book 4","t10.mp3"],["Unit 2 · Student Book 5","t11.mp3"],["Unit 2 · Workbook 1","t12.mp3"],["Unit 3 · Student Book 1","t13.mp3"],["Unit 3 · Student Book 2","t14.mp3"],["Unit 3 · Student Book 3","t15.mp3"],["Unit 3 · Student Book 4","t16.mp3"],["Unit 3 · Student Book 5","t17.mp3"],["Unit 3 · Workbook 1","t18.mp3"],["Unit 4 · Student Book 1","t19.mp3"],["Unit 4 · Student Book 2","t20.mp3"],["Unit 4 · Student Book 3","t21.mp3"],["Unit 4 · Student Book 4","t22.mp3"],["Unit 4 · Student Book 5","t23.mp3"],["Unit 4 · Workbook 1","t24.mp3"],["Unit 5 · Student Book 1","t25.mp3"],["Unit 5 · Student Book 2","t26.mp3"],["Unit 5 · Student Book 3","t27.mp3"],["Unit 5 · Student Book 4","t28.mp3"],["Unit 5 · Student Book 5","t29.mp3"],["Unit 5 · Workbook 1","t30.mp3"],["Unit 6 · Student Book 1","t31.mp3"],["Unit 6 · Student Book 2","t32.mp3"],["Unit 6 · Student Book 3","t33.mp3"],["Unit 6 · Student Book 4","t34.mp3"],["Unit 6 · Student Book 5","t35.mp3"],["Unit 6 · Workbook 1","t36.mp3"],["Unit 7 · Student Book 1","t37.mp3"],["Unit 7 · Student Book 2","t38.mp3"],["Unit 7 · Student Book 3","t39.mp3"],["Unit 7 · Student Book 4","t40.mp3"],["Unit 7 · Student Book 5","t41.mp3"],["Unit 7 · Workbook 1","t42.mp3"],["Unit 8 · Student Book 1","t43.mp3"],["Unit 8 · Student Book 2","t44.mp3"],["Unit 8 · Student Book 3","t45.mp3"],["Unit 8 · Student Book 4","t46.mp3"],["Unit 8 · Student Book 5","t47.mp3"],["Unit 8 · Workbook 1","t48.mp3"],["Unit 9 · Student Book 1","t49.mp3"],["Unit 9 · Student Book 2","t50.mp3"],["Unit 9 · Student Book 3","t51.mp3"],["Unit 9 · Student Book 4","t52.mp3"],["Unit 9 · Student Book 5","t53.mp3"],["Unit 9 · Workbook 1","t54.mp3"],["Unit 10 · Student Book 1","t55.mp3"],["Unit 10 · Student Book 2","t56.mp3"],["Unit 10 · Student Book 3","t57.mp3"],["Unit 10 · Student Book 4","t58.mp3"],["Unit 10 · Student Book 5","t59.mp3"],["Unit 10 · Workbook 1","t60.mp3"],["Unit 11 · Student Book 1","t61.mp3"],["Unit 11 · Student Book 2","t62.mp3"],["Unit 11 · Student Book 3","t63.mp3"],["Unit 11 · Student Book 4","t64.mp3"],["Unit 11 · Student Book 5","t65.mp3"],["Unit 11 · Workbook 1","t66.mp3"],["Unit 12 · Student Book 1","t67.mp3"],["Unit 12 · Student Book 2","t68.mp3"],["Unit 12 · Student Book 3","t69.mp3"],["Unit 12 · Student Book 4","t70.mp3"],["Unit 12 · Student Book 5","t71.mp3"],["Unit 12 · Workbook 1","t72.mp3"]]}
     ],
     /* NVOCA 단어 듣고 따라 말하기(단어만): 1000단어 12단원, 2000단어 16단원 */
-    'NVOCA 3번 녹음':[[1000,12],[2000,16]].flatMap(([w,n])=>[1,2,3,4].map(k=>({name:w+'단어 '+k,dir:'https://kohunhee.github.io/nvec-audio/words-'+w+'-'+k+'/',items:seq(n,u=>['Unit '+u+' 단어','u'+pad(u)+'.mp3'])}))),
+    'NVOCA 3번 녹음':[[1000,12],[2000,16]].flatMap(([w,n])=>[1,2,3,4].map(k=>({name:w+'단어 '+k,dir:'https://kohunhee.github.io/nvec-audio/words3-'+w+'-'+k+'/',list:w+'-'+k,items:seq(n,u=>['Unit '+u+' 단어','u'+pad(u)+'.mp3'])}))),
     /* 성인: 메인교재 20분 말하기 */
     '메인교재 20분 말하기':[
       {name:'아이캔톡 10회 쉐도잉',dir:'audio/icantalk/',items:seq(20,u=>['Unit '+u+' · 문장마다 10번 반복','u'+pad(u)+'.mp3'])},
@@ -122,13 +122,16 @@
     const tools=article.querySelector('.record-tools');if(!tools)return;
     article.dataset.picker='1';
     const box=document.createElement('div');box.className='textbook-pick';
-    box.innerHTML='<p class="pick-note">'+(title.textContent.trim()==='NVOCA 3번 녹음'?'🎧 이어폰을 끼고 <b>녹음 시작</b>을 누르면 단어가 나와요. 듣고 바로 따라 말해요.':'🎧 이어폰을 끼고, 책을 펴서 음원을 들으며 따라 읽어요.')+'</p>'
+    box.innerHTML='<p class="pick-note">'+(title.textContent.trim()==='NVOCA 3번 녹음'?'🎧 이어폰을 끼고 <b>녹음 시작</b>을 누르면 영어 단어와 한글 뜻이 3번씩 나와요. 듣고 바로 따라 말해요.':'🎧 이어폰을 끼고, 책을 펴서 음원을 들으며 따라 읽어요.')+'</p>'
       +'<select class="pick-book">'+opt(books.map(b=>b.name))+'</select>'
       +'<div class="unit-label">👇 유닛을 선택하세요</div><select class="pick-track"></select>'
-      +'<audio controls preload="none" class="recording-player"></audio>';
+      +'<audio controls preload="none" class="recording-player"></audio><ol class="word-list" hidden></ol>';
     tools.parentNode.insertBefore(box,tools);
     const sBook=box.querySelector('.pick-book'),sTrack=box.querySelector('.pick-track'),audio=box.querySelector('audio');
-    const apply=()=>{const b=books[sBook.value],it=b.items[sTrack.value];audio.pause();audio.src=b.dir+it[1]};
+    const apply=()=>{const b=books[sBook.value],it=b.items[sTrack.value];audio.pause();audio.src=b.dir+it[1];
+      /* 단어 유닛은 영어 단어와 한글 뜻을 화면에도 보여 줌 */
+      const ol=box.querySelector('.word-list'),ws=b.list&&(window.NVOCA_WORDS||{})[b.list+'/'+it[1].replace('.mp3','')];
+      ol.hidden=!ws;ol.innerHTML=(ws||[]).map(x=>'<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')};
     const fillTracks=()=>{sTrack.innerHTML=opt(books[sBook.value].items.map(i=>i[0]));apply()};
     /* 교재를 색깔 버튼으로 고르기 (갤럭시탭에서도 색이 보이도록 메뉴 대신 버튼) */
     const chips=document.createElement('div');chips.className='book-chips';
