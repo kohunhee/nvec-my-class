@@ -96,6 +96,67 @@
     '원서 단어 3번씩 녹음':'<b>😊 오늘의 녹음 방법</b>'
       +'<div class="rule-row hot"><em>3</em><span><strong>오늘 읽은 원서의 단어</strong>를<br>하나씩 <u>3번씩</u> 소리 내어 녹음</span></div>'
   };
+  /* 문법: 혼공 초등영문법 8품사편 — 원장님이 나눈 11묶음 */
+  const PARTS=['명사 (Day 01~03)','대명사 1~2 (Day 04~05)','대명사 3~4 (Day 06~07)','be동사 1~4 (Day 08~11)','일반동사 1~2 (Day 12~13)','일반동사 3~5 (Day 14~16)','조동사 1~3 (Day 17~19)','형용사 1~2 (Day 20~21)','부사 1~2 (Day 22~23)','전치사 1~2 (Day 24~25)','전치사 3 · 접속사/감탄사 (Day 26~27)'];
+  const posOptions=()=>PARTS.map((p,i)=>'<option value="'+(i+1)+'묶음 '+p+'">'+(i+1)+'. '+p+'</option>').join('');
+  RULES['문법 3번 녹음']='<b>😊 문법 공부 방법</b>'
+    +'<div class="rule-row"><em>1</em><span><strong>11묶음</strong> 중에서 지금 공부하는 것을 골라요</span></div>'
+    +'<div class="rule-row hot"><em>3</em><span><strong>문법을 설명하면서</strong><br>하루 <u>3번</u> 녹음해요</span></div>'
+    +'<div class="rule-row hot"><em>금</em><span><strong>매주 금요일</strong>에는<br><u>담임쌤께 문법 설명해 드리기</u></span></div>';
+
+  /* 이번 주 월~금 녹음 체크 + 금요일 담임쌤 설명 확인 */
+  const GRAMMAR='문법 3번 녹음',EXPLAIN='문법 설명하기',WD=['월','화','수','목','금'];
+  function weekCheck(article,pick){
+    const wrap=document.createElement('div');wrap.className='week-check';
+    wrap.innerHTML='<div class="unit-label">📅 이번 주 문법 녹음 (하루 3번)</div><div class="week-row"></div>'
+      +'<button type="button" class="explain-btn" disabled></button><p class="week-msg"></p>';
+    article.appendChild(wrap);
+    const row=wrap.querySelector('.week-row'),msg=wrap.querySelector('.week-msg'),btn=wrap.querySelector('.explain-btn');
+    const now=new Date(),today=(now.getDay()+6)%7;
+    const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()-today);
+    const cells=WD.map((d,i)=>{
+      const dt=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
+      const c=document.createElement('div');c.className='week-box';
+      c.innerHTML='<b>'+d+'</b><small>'+(dt.getMonth()+1)+'/'+dt.getDate()+'</small><i>□</i>';
+      row.appendChild(c);return c;
+    });
+    const explained=()=>{btn.classList.add('on');btn.disabled=true;btn.textContent='✔ 이번 주 담임쌤께 설명 완료'};
+    const load=async()=>{
+      const {data,error}=await sb.from('learning_records').select('mission,completed_at').eq('user_id',user.id).in('mission',[GRAMMAR,EXPLAIN]).gte('completed_at',monday.toISOString());
+      if(error){msg.textContent='기록을 불러오지 못했어요. 새로고침해 주세요.';return}
+      const n=[0,0,0,0,0];
+      (data||[]).forEach(r=>{const w=(new Date(r.completed_at).getDay()+6)%7;if(r.mission===GRAMMAR&&w<5)n[w]++});
+      cells.forEach((c,i)=>{c.classList.toggle('on',n[i]>=3);c.querySelector('i').textContent=n[i]>=3?'✔':n[i]?n[i]+'/3':'□'});
+      if((data||[]).some(r=>r.mission===EXPLAIN)){explained();return}
+      btn.disabled=today<4;
+      btn.textContent=today<4?'🙋 금요일에 담임쌤께 설명하기':'🙋 담임쌤께 설명했어요 (선생님 확인)';
+    };
+    btn.onclick=async()=>{
+      if(!confirm('담임쌤께 문법을 설명해 드리고 확인받았나요?\n(선생님 앞에서 눌러 주세요)'))return;
+      btn.disabled=true;msg.textContent='저장 중...';
+      const rec={user_id:user.id,course:currentCourse,mission:EXPLAIN,record_type:'listen',repetition:1};
+      if(pick.value)rec.book_title=pick.value;
+      let r=await sb.from('learning_records').insert(rec);
+      if(r.error&&/book_title|column/i.test(r.error.message||'')){delete rec.book_title;r=await sb.from('learning_records').insert(rec)}
+      if(r.error){btn.disabled=false;msg.textContent='저장하지 못했어요: '+r.error.message;return}
+      msg.textContent='';explained();
+    };
+    /* 녹음이 저장되면 요일 칸도 바로 갱신 */
+    const count=article.querySelector('.count');
+    if(count)new MutationObserver(load).observe(count,{childList:true,characterData:true,subtree:true});
+    load();
+  }
+  function grammar(article){
+    const t=article.querySelector('h3');
+    if(!t||t.textContent.trim()!==GRAMMAR||article.dataset.grammar)return;
+    const tools=article.querySelector('.record-tools');if(!tools)return;
+    article.dataset.grammar='1';
+    const box=document.createElement('div');box.className='textbook-pick';
+    box.innerHTML='<div class="unit-label">👇 오늘 설명할 묶음을 고르세요</div><select class="book-title-input" data-required="1"><option value="">묶음 선택</option>'+posOptions()+'</select>';
+    tools.parentNode.insertBefore(box,tools);
+    weekCheck(article,box.querySelector('select'));
+  }
+
   function ruleBox(article){
     const t=article.querySelector('h3');
     const html=t&&RULES[t.textContent.trim()];
@@ -109,6 +170,7 @@
 
   function decorate(article){
     ruleBox(article);
+    grammar(article);
     const gt=article.querySelector('h3');
     if(gt&&gt.textContent.trim()==='웅진빅박스 리딩오션 원서책 3번 녹음'){let g=article.querySelector('.rec-goal');if(!g){g=document.createElement('p');g.className='rec-goal';const mp=article.querySelector('.mission-progress');mp?mp.before(g):article.appendChild(g)}g.textContent='3번 듣기 → 3번 녹음하기'}
     if(gt&&gt.textContent.trim()==='원서 귀 트이기 훈련'){let g=article.querySelector('.rec-goal');if(!g){g=document.createElement('p');g.className='rec-goal';const mp=article.querySelector('.mission-progress');mp?mp.before(g):article.appendChild(g)}g.textContent='덮고 듣기 2번 → 보며 읽기 3번 녹음'}
